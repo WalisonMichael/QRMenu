@@ -154,7 +154,7 @@ $(document).on('click', '.downloadQR', function() {
 $(document).on('click', '.deleteQR', function() {
 
     let id = $(this).data('id');
-    let slug = localStorage.getItem('slug');
+    
     
      if(confirm('Do you want to delete?')){
            $.ajax({
@@ -183,7 +183,6 @@ $(document).on('click', '.deleteQR', function() {
 
 $('#selectTable').on('change', function () {
     let getResturant = $('.qrTable').data('id');
-    alert(getResturant)
     $.ajax({
 
         url: '/api/getQRCodes/'+getResturant,

@@ -806,7 +806,7 @@ $('#QRresturant').on('change', function () {
                 })
                 $('#selectTable').html(html);
                 $('#selectTable').trigger('change');
-                console.log(res.data);
+               
             }
         },
         error: function (err) {
