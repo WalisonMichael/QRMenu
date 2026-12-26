@@ -1,0 +1,137 @@
+<%- include('template/user_header') %>
+            <!-- end app-header -->
+            <!-- begin app-container -->
+             <%- include('template/user_aside') %>
+            <!-- begin app-main -->
+                <div class="app-main" id="main">
+                    <!-- begin container-fluid -->
+                    <div class="container-fluid">
+                        <!-- begin row -->
+                        <div class="row">
+                            <div class="col-md-12 m-b-30">
+                                <!-- begin page title -->
+                                <div class="d-block d-sm-flex flex-nowrap align-items-center">
+                                    <div class="page-title mb-2 mb-sm-0">
+                                        <h1><%= locals.title %></h1>
+                                    </div>
+                                    <div class="ml-auto d-flex align-items-center">
+                                        <nav>
+                                            <ol class="breadcrumb p-0 m-b-0">
+                                                <li class="breadcrumb-item">
+                                                    <a href="/Dashboard"><i class="ti ti-home"></i></a>
+                                                </li>
+                                                <li class="breadcrumb-item">
+                                                    Pages
+                                                </li>
+                                                <li class="breadcrumb-item active text-primary" aria-current="page"><%= locals.title %></li>
+                                            </ol>
+                                        </nav>
+                                    </div>
+                                </div>
+                                <!-- end page title -->
+                            </div>
+                           
+                        </div>
+                         <!-- Notification -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="alert border-0 alert-info bg-gradient m-b-30 alert-dismissible fade show border-radius-none"
+                                    role="alert">
+                                    <strong>Note!:</strong> Please Use the Resturant Slug to Uniquely Identify the Resturant
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <i class="ti ti-close"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-bottom: 1%;">
+                            <div class="col-md-4">
+                                <a href="/viewCategories" class="btn btn-success" >View Categories</a>
+                            </div>
+                        </div>
+                        <!-- end row -->
+                        <!-- end row -->
+                          <style>
+                            label{
+                                float: left;
+                            }
+                          </style>
+                         
+                        <!--pricing-contant-start-->
+                        <div class="row">
+                            
+                            <div class="col-xl-12 col-md-12">
+                                <div class="card card-statistics text-center py-3">
+                                   
+                                    <div class="card-body pricing-content">
+                                        <div class="pricing-content-card">
+                                            <form id="ResturantCategory"  enctype="multipart/form-data">
+                                            <div class="form-row">
+                                                <div class="form-group col-md-12">
+                                                    <label for="inputEmail4">Resturant Slug</label>
+                                                    <select name="slug" id="slug" class="form-control">
+                                                        <% Resturant.forEach( function(owner) { %>
+                                                              <option value="<%= owner.slug %>"><%= owner.slug %></option>
+                                                        <% }) %>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="inputAddress">Category Name</label>
+                                                <input type="text" name="resturantCategory" class="form-control" id="categoryName" placeholder="Rice">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="inputAddress2">Category Description</label>
+                                                <input type="text" name="resturantDescription" required class="form-control" id="resturantDescription" placeholder="Number of people on a table ">
+                                            </div>
+                                            <div class="form-group">
+                                               <label for="inputCity">image</label>
+                                                    <input type="file" name="image" class="form-control" id="image" accept="image/*">
+                                            </div>
+                                            
+                                            <button type="submit" id="btnSubmit" class="btn btn-primary"><sapn id="btnText">Save Category</sapn></button>
+                                        </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                           
+
+                           
+
+                          
+                        <!--pricing-contant 2-end-->
+
+
+                    </div>
+                    <!-- end container-fluid -->
+                </div>
+                <!-- end app-main -->
+            </div>
+            <!-- end app-container -->
+             <!-- Image Preview Modal -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Image Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body text-center">
+                <img id="previewImage" src="" class="img-fluid rounded" style="max-height: 400px;">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+            <!-- begin footer -->
+           <%- include('template/user_footer') %>

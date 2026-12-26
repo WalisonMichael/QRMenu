@@ -1,0 +1,218 @@
+_<style>
+    img {
+        width: 40%;
+        margin: auto;
+    }
+</style>
+<%- include('template/user_header') %>
+    <!-- end app-header -->
+    <!-- begin app-container -->
+    <%- include('template/user_aside') %>
+        <!-- begin app-main -->
+        <div class="app-main" id="main">
+            <!-- begin container-fluid -->
+            <div class="container-fluid">
+                <!-- begin row -->
+                <div class="row">
+                    <div class="col-md-12 m-b-30">
+                        <!-- begin page title -->
+                        <div class="d-block d-sm-flex flex-nowrap align-items-center">
+                            <div class="page-title mb-2 mb-sm-0">
+                                <h1>
+                                    <%= locals.title %>
+                                </h1>
+                            </div>
+                            <div class="ml-auto d-flex align-items-center">
+                                <nav>
+                                    <ol class="breadcrumb p-0 m-b-0">
+                                        <li class="breadcrumb-item">
+                                            <a href="/Dashboard"><i class="ti ti-home"></i></a>
+                                        </li>
+                                        <li class="breadcrumb-item">
+                                            Pages
+                                        </li>
+                                        <li class="breadcrumb-item active text-primary" aria-current="page">
+                                            <%= locals.title %>
+                                        </li>
+                                    </ol>
+                                </nav>
+                            </div>
+                        </div>
+                        <!-- end page title -->
+                    </div>
+                </div>
+                <!-- end row -->
+
+                <!--pricing-contant-start-->
+                <div class="row">
+                    <div class="col-xl-12 col-md-12">
+                        <div class="card card-statistics text-center py-3">
+                            <div class="card-body pricing-content">
+                                <div class="pricing-content-card">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <input type="hidden" name="" id="ownerID" value="<%= getUser._id %>">
+
+                                        </div>
+                                    </div>
+                                    <div class="datatable-wrapper table-responsive">
+                                        <table id="datatable"
+                                            class="display compact table table-striped table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>N0</th>
+                                                    <th>Name</th>
+                                                    <th>SLug</th>
+                                                    <th>Email</th>
+                                                    <th>Phone</th>
+                                                     <th>Description</th>
+                                                    <th>status</th>
+                                                    <th>Logo</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="display_product">
+
+                                                <% fetchResturant.forEach(function(resturant, index) { %>
+
+                                                    <tr>
+                                                        <td>
+
+                                                            <%= index + 1 %>
+                                                        </td>
+                                                        <td>
+                                                            <input type="hidden" id="Rname" value="<%= resturant.name %>">
+                                                            <%= resturant.name %>
+                                                        </td>
+                                                        <td>
+                                                            <input type="hidden" id="Rslug" value="<%= resturant.slug %>">
+                                                            <%= resturant.slug %>
+                                                        </td>
+                                                        <td>
+                                                            <input type="hidden" id="Remail" value="<%= resturant.email %>">
+                                                            <%= resturant.email %>
+                                                        </td>
+                                                        <td>
+                                                            <input type="hidden" id="Rphone" value="<%= resturant.phone %>">
+                                                            <%= resturant.phone %>
+                                                        </td>
+
+                                                        <td>
+                                                            <input type="hidden" id="Rdescription" value="<%= resturant.description %>">
+                                                            <%= resturant.description %>
+                                                        </td>
+
+                                                        <td>
+                                                            <% if (resturant.status) { %>
+                                                                <span class="badge bg-success text-white">Active</span>
+                                                                <% } else { %>
+                                                                    <span class="badge bg-danger text-white">Inactive</span>
+                                                                    <% } %>
+                                                        </td>
+
+                                                        <td>
+                                                            <% if (resturant.logo) { %>
+                                                                <img src="<%= resturant.logo %>" width="50" height="50">
+                                                                <% } else { %>
+                                                                    No Logo
+                                                                    <% } %>
+                                                        </td>
+
+                                                        <td>
+                                                            <button class="btn btn-primary btn-sm editRestaurant"
+                                                                data-id="<%= resturant._id %>"data-toggle="modal" data-target="#ResturantModal">
+                                                                Edit
+                                                            </button>
+
+                                                            <button class="btn btn-danger btn-sm deleteRestaurant"
+                                                                data-id="<%= resturant._id %>">
+                                                                Delete
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+
+                                                    <% }) %>
+
+                                            </tbody>
+                                           
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+
+                    <!--pricing-contant 2-end-->
+
+
+                </div>
+                <!-- end container-fluid -->
+                <!-- login Modal -->
+                <div class="modal fade" id="resturantModal" tabindex="-1" role="dialog" aria-labelledby="resturantModal"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Edit Resturant</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+
+                                <form id="editResturant">
+
+                                    <input type="hidden" id="ResturantID" name="ResturantID">
+
+                                    <div class="mb-3">
+                                        <label>Resturant Name</label>
+                                        <input type="text" id="editName"  class="form-control">
+                                    </div>
+                                      <div class="mb-3">
+                                        <label>Resturant Slug</label>
+                                        <input type="text" id="editSlug" class="form-control">
+                                    </div>
+
+                                      <div class="mb-3">
+                                        <label>Email</label>
+                                        <input type="text" id="editEmail"  class="form-control">
+                                    </div>
+
+                                   
+
+                                    <div class="mb-3">
+                                        <label>Contact</label>
+                                        <input type="text" id="editPhone"   class="form-control">
+                                    </div>
+
+                                     <div class="mb-3">
+                                        <label>Description</label>
+                                        <textarea id="editDesc" class="form-control"></textarea>
+                                    </div>
+
+                                    <button type="submit" id="btnSubmit" class="btn btn-primary">
+                                        <span id="btnText"> Edit Resturant</span>
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end app-main -->
+
+        </div>
+        <!-- end app-container -->
+        <!-- begin footer -->
+
+        <%- include('template/user_footer') %>

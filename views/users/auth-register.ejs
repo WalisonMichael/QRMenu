@@ -1,0 +1,109 @@
+
+
+<%- include('template/auth-header') %>
+<body class="bg-white">
+    <!-- begin app -->
+    <div class="app">
+        <!-- begin app-wrap -->
+        <div class="app-wrap">
+            <!-- begin pre-loader -->
+            <div class="loader">
+                <div class="h-100 d-flex justify-content-center">
+                    <div class="align-self-center">
+                        <img src="user_assets/img/loader/loader.svg" alt="loader">
+                    </div>
+                </div>
+            </div>
+            <!-- end pre-loader -->
+
+            <!--start login contant-->
+            <div class="app-contant">
+                <div class="bg-white">
+                    <div class="container-fluid p-0">
+                        <div class="row no-gutters">
+                            <div class="col-sm-6 col-lg-5 col-xxl-3  align-self-center order-2 order-sm-1">
+                                <div class="d-flex align-items-center h-100-vh">
+                                    <div class="register p-5">
+                                        <h1 class="mb-2">We are Mentor</h1>
+                                        <p>Welcome, Please create your account.</p>
+                                        <form id="UserRegistration" class="mt-2 mt-sm-5">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label">FullName Name*</label>
+                                                        <input type="text" id="fullname" class="form-control"
+                                                            placeholder="First Name" required />
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label">Email*</label>
+                                                        <input type="email" id="email" class="form-control"
+                                                            placeholder="Email" required />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label">Phone*</label>
+                                                        <input type="text" id="contact" class="form-control"
+                                                            placeholder="Username" required />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label">Password*</label>
+                                                        <input type="password" id="password" minlength="6" class="form-control"
+                                                            placeholder="Password" required />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label">Confirm Password*</label>
+                                                        <input type="password" id="confirm-password"
+                                                            class="form-control" placeholder="Password" />
+                                                        <div class="password-strength">
+                                                            <div id="strengthBar"></div>
+                                                        </div>
+
+                                                        <small id="strengthText"></small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox"  id="gridCheck">
+                                                        <label class="form-check-label"  for="gridCheck">
+                                                            I accept terms & policy
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 mt-3">
+                                                    <button type="submit"   class="btn btn-primary text-uppercase">Sign up</button>
+                                                </div>
+                                                <div class="col-12  mt-3">
+                                                    <p>Already have an account ?<a href="/Login"> Sign In</a>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xxl-9 col-lg-7 bg-gradient o-hidden order-1 order-sm-2">
+                                <div class="row align-items-center h-100">
+                                    <div class="col-7 mx-auto ">
+                                        <img class="img-fluid" src="user_assets/img/bg/login.svg" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end app-wrap -->
+    </div>
+    <!-- end app -->
+
+
+<%- include('template/auth-footer') %>

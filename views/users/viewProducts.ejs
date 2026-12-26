@@ -1,0 +1,303 @@
+_<style>
+    img {
+        width: 40%;
+        margin: auto;
+    }
+</style>
+<%- include('template/user_header') %>
+    <!-- end app-header -->
+    <!-- begin app-container -->
+    <%- include('template/user_aside') %>
+        <!-- begin app-main -->
+        <div class="app-main" id="main">
+            <!-- begin container-fluid -->
+            <div class="container-fluid">
+                <!-- begin row -->
+                <div class="row">
+                    <div class="col-md-12 m-b-30">
+                        <!-- begin page title -->
+                        <div class="d-block d-sm-flex flex-nowrap align-items-center">
+                            <div class="page-title mb-2 mb-sm-0">
+                                <h1>
+                                    <%= locals.title %>
+                                </h1>
+                            </div>
+                            <div class="ml-auto d-flex align-items-center">
+                                <nav>
+                                    <ol class="breadcrumb p-0 m-b-0">
+                                        <li class="breadcrumb-item">
+                                            <a href="/Dashboard"><i class="ti ti-home"></i></a>
+                                        </li>
+                                        <li class="breadcrumb-item">
+                                            Pages
+                                        </li>
+                                        <li class="breadcrumb-item active text-primary" aria-current="page">
+                                            <%= locals.title %>
+                                        </li>
+                                    </ol>
+                                </nav>
+                            </div>
+                        </div>
+                        <!-- end page title -->
+                    </div>
+                </div>
+                <!-- end row -->
+
+                <!--pricing-contant-start-->
+                <div class="row">
+                    <div class="col-xl-12 col-md-12">
+                        <div class="card card-statistics text-center py-3">
+                            <div class="card-body pricing-content">
+                                <div class="pricing-content-card">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="" style="float: left;">Choose Resturant</label>
+                                            <select name="" id="select_resturant_product" class="form-control">
+                                                <option value="">Select Resturant to view Category</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="datatable-wrapper table-responsive">
+                                        <table id="datatable"
+                                            class="display compact table table-striped table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>N0</th>
+                                                    <th>Category</th>
+                                                    <th>Food Name</th>
+                                                    <th>Price</th>
+                                                    <th>Variant</th>
+                                                    <th>Addons</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="display_product">
+
+
+
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <th>N0</th>
+                                                    <th>Category</th>
+                                                    <th>Food Name</th>
+                                                    <th>Price</th>
+                                                    <th>Variant</th>
+                                                    <th>Addons</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+
+                    <!--pricing-contant 2-end-->
+
+
+                </div>
+                <!-- end container-fluid -->
+                <!-- login Modal -->
+                <div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModal"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Edit Product</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+
+                                <form id="editProductForm">
+
+                                    <input type="hidden" id="productID" name="productID">
+
+                                    <div class="mb-3">
+                                        <label>Product Name</label>
+                                        <input type="text" id="editName" name="name" class="form-control">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Description</label>
+                                        <textarea id="editDescription" name="description"
+                                            class="form-control"></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Price</label>
+                                        <input type="number" id="editPrice" name="price" class="form-control">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Product Avaailability</label>
+                                        <select id="editavailability" class="form-control">
+                                            <option value="available">available</option>
+                                            <option value=" not available"> not available</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Category</label>
+                                        <select id="editCategory" name="category" class="form-control">
+                                        </select>
+                                    </div>
+
+                                    <button type="submit" id="btnSubmit" class="btn btn-primary">
+                                        <span id="btnText"> Update Product</span>
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- begin addon modal -->
+                <div class="modal fade" id="addonModal" tabindex="-1">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+                                <h5 class="modal-title">
+                                    Manage Product Add-ons
+                                </h5>
+
+                                <button type="button" class="close" data-dismiss="modal">
+                                    &times;
+                                </button>
+                            </div>
+
+                            <div class="modal-body">
+
+                                <input type="hidden" id="addonProductID">
+                                <input type="hidden" id="addonResturantID">
+                                 <input type="hidden" id="editAddonID">
+                                <h6 class="mb-3">
+                                    Product: <span id="addonProductName"></span>
+                                </h6>
+
+                                <form id="addonForm">
+
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+                                            <label>Add-on Group</label>
+
+                                            <input type="text" id="addonGroup" class="form-control" value="Extras"
+                                                required>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label>Add-on Name</label>
+
+                                            <input type="text" id="addonName" class="form-control"
+                                                placeholder="Extra Cheese" required>
+                                        </div>
+
+                                        <div class="col-md-6 mt-3">
+                                            <label>Additional Price</label>
+
+                                            <input type="number" id="addonPrice" class="form-control" min="0" required>
+                                        </div>
+
+                                        <div class="col-md-6 mt-3">
+                                            <label>Maximum Selection</label>
+
+                                            <input type="number" id="maxSelection" class="form-control" min="0"
+                                                value="0">
+
+                                            <small class="text-muted">
+                                                0 means unlimited.
+                                            </small>
+                                        </div>
+
+                                        <div class="col-md-6 mt-3">
+
+                                            <div class="form-check">
+                                                <input type="checkbox" id="isRequired" class="form-check-input">
+
+                                                <label class="form-check-label">
+                                                    Customer must select an add-on
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-md-12 mt-3">
+
+                                            <label>Description</label>
+
+                                            <textarea id="addonDescription" class="form-control"></textarea>
+
+                                        </div>
+
+
+                                    </div>
+                                    <div class="col-md-12 mt3" style="margin-top: 2%; ">
+                                        <button type="submit" class="btn btn-success btn-block" id="saveAddon" style="margin: auto;">
+                                            Add Add-on
+                                        </button>
+                                    </div>
+
+                                </form>
+
+                                <hr>
+
+                                <h6>Existing Add-ons</h6>
+
+                                <div class="table-responsive">
+
+                                    <table class="table table-bordered table-hover">
+
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Add-on Name</th>
+                                                <th>Group Name</th>
+                                                <th>Price</th>
+                                                <th>is Required</th>
+                                                <th>Maximum Selection</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody id="addonTable">
+                                            <tr>
+                                                <td colspan="5" class="text-center">
+                                                    No add-ons available
+                                                </td>
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div> <!-- end of addon modal -->
+            </div>
+            <!-- end app-main -->
+
+        </div>
+        <!-- end app-container -->
+        <!-- begin footer -->
+
+        <%- include('template/user_footer') %>

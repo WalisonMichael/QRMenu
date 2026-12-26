@@ -1,0 +1,109 @@
+<%- include('template/user_header') %>
+            <!-- end app-header -->
+            <!-- begin app-container -->
+             <%- include('template/user_aside') %>
+            <!-- begin app-main -->
+                <div class="app-main" id="main">
+                    <!-- begin container-fluid -->
+                    <div class="container-fluid">
+                        <!-- begin row -->
+                        <div class="row">
+                            <div class="col-md-12 m-b-30">
+                                <!-- begin page title -->
+                                <div class="d-block d-sm-flex flex-nowrap align-items-center">
+                                    <div class="page-title mb-2 mb-sm-0">
+                                        <h1><%= locals.title %></h1>
+                                    </div>
+                                    <div class="ml-auto d-flex align-items-center">
+                                        <nav>
+                                            <ol class="breadcrumb p-0 m-b-0">
+                                                <li class="breadcrumb-item">
+                                                    <a href="/Dashboard"><i class="ti ti-home"></i></a>
+                                                </li>
+                                                <li class="breadcrumb-item">
+                                                    Pages
+                                                </li>
+                                                <li class="breadcrumb-item active text-primary" aria-current="page"><%= locals.title %></li>
+                                            </ol>
+                                        </nav>
+                                    </div>
+                                </div>
+                                <!-- end page title -->
+                            </div>
+                           
+                        </div>
+                         <!-- Notification -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="alert border-0 alert-info bg-gradient m-b-30 alert-dismissible fade show border-radius-none"
+                                    role="alert">
+                                    <strong>Note!:</strong> Please Use the Resturant Slug to Uniquely Identify the Resturant
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <i class="ti ti-close"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end row -->
+                        <!-- end row -->
+                          <style>
+                            label{
+                                float: left;
+                            }
+                          </style>
+                         
+                        <!--pricing-contant-start-->
+                        <div class="row">
+                            
+                            <div class="col-xl-12 col-md-12">
+                                <div class="card card-statistics text-center py-3">
+                                   
+                                    <div class="card-body pricing-content">
+                                        <div class="pricing-content-card">
+                                            <form id="saveTable" >
+                                            <div class="form-row">
+                                                <div class="form-group col-md-12">
+                                                    <label for="inputEmail4">Resturant Slug</label>
+                                                    <select name="" id="slug" class="form-control">
+                                                         <% resturant.forEach( function( owner) { %>
+                                                            <option value="<%= owner.slug %>"><%= owner.slug %></option>
+                                                         <% }) %>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="inputAddress">Table Number</label>
+                                                <input type="number" required class="form-control" id="tableNumber" placeholder="example table 402">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="inputAddress2">Table Capacity</label>
+                                                <input type="number" required class="form-control" id="tableCapacity" placeholder="Number of people on a table ">
+                                            </div>
+                                            <div class="form-group">
+                                               <label for="inputCity">Table Name</label>
+                                                    <input type="text" class="form-control" id="tableName" readonly>
+                                            </div>
+                                            
+                                            <button type="submit" class="btn btn-primary">Save Table</button>
+                                        </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                           
+
+                           
+
+                          
+                        <!--pricing-contant 2-end-->
+
+
+                    </div>
+                    <!-- end container-fluid -->
+                </div>
+                <!-- end app-main -->
+            </div>
+            <!-- end app-container -->
+            <!-- begin footer -->
+           <%- include('template/user_footer') %>
